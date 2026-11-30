@@ -77,7 +77,9 @@ public class WaveCalculator extends JFrame {
 
         // Calculate button code
         calculate.addActionListener(e -> {
-
+            newUser.setWaveHeight(waveHeight.getText());
+            newUser.setWavePeriod(wavePeriod.getText());
+            newUser.setWindSpeed(windSpeed.getText());
             if (newUser.allFieldsEntered()) {
                 String selectedBeach = (String) beachChosen.getSelectedItem();
                 String selectedAbility = (String) surfAbility.getSelectedItem();
@@ -129,7 +131,7 @@ public class WaveCalculator extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    void main() {
+    public static void main(String[] args) {
         new WaveCalculator().setVisible(true);
     }
     }
