@@ -1,4 +1,3 @@
-import org.jetbrains.annotations.NotNull;
 import javax.swing.text.*;
 import java.awt.event.*;
 import java.util.*;
@@ -153,7 +152,7 @@ public class User {
     }
 
     // Methods to find values of desired thresholds
-    public double value(double @NotNull [] values, String[] search, String want) {
+    public double value(double [] values, String[] search, String want) {
         return values[getIndex(search, want)];
     }
 
@@ -181,31 +180,31 @@ public class User {
     // The below 4 methods split up the calculation logic
     public void periodAffect() {
         if (waveP < period[2]) {
-            display.add(" Unfortunately the wave period is too short and will make the waves unsurfable");
+            display.add(" Unfortunately the wave period is too short and will make the waves unsurfable.");
         } else if (waveP <= period[1]) {
-            display.add(" The wave period is ok");
+            display.add(" The wave period is ok.");
         } else if (waveP < period[0]) {
-            display.add(" The wave period is good");
+            display.add(" The wave period is good.");
         } else {
-            display.add(" The wave period is fantastic and will make the waves more surfable");
+            display.add(" The wave period is fantastic and will make the waves more surfable.");
         }
     }
 
     public void wavesAffect(String idealWaveDir) {
         String[] arr = windOrWaveArray(idealWaveDir);
         if (waveDir.equals(value(arr, dirQuality, "ideal"))) {
-            display.add(" The wave direction is ideal");
+            display.add(" The wave direction is ideal.");
             periodAffect();
         } else if (waveDir.equals(value(arr, dirQuality, "good")) || waveDir.equals(value2(arr, dirQuality, "good"))) {
-            display.add(" The wave direction is good");
+            display.add(" The wave direction is good.");
             periodAffect();
         } else if (waveDir.equals(value(arr, dirQuality, "ok")) || waveDir.equals(value2(arr, dirQuality, "ok"))) {
-            display.add(" The wave direction is ok");
+            display.add(" The wave direction is ok.");
             periodAffect();
         } else if (waveDir.equals(value(arr, dirQuality, "bad")) || waveDir.equals(value2(arr, dirQuality, "bad"))) {
-            display.add(" The wave direction is bad");
+            display.add(" The wave direction is bad.");
         } else {
-            display.add(" The wave direction is very bad");
+            display.add(" The wave direction is very bad.");
         }
     }
 
@@ -213,18 +212,18 @@ public class User {
         if (affects) {
             String[] arr = windOrWaveArray(idealWindDir);
             if (windDir.equals(value(arr, dirQuality, "ideal"))) {
-                display.add(" The wind direction is ideal and will significantly improve the quality of the waves");
+                display.add(" The wind direction is ideal and will significantly improve the quality of the waves.");
                 wavesAffect(idealWindDir);
             } else if (windDir.equals(value(arr, dirQuality, "good")) || windDir.equals(value2(arr, dirQuality, "good"))) {
-                display.add(" The wind direction is good and will probably improve the waves");
+                display.add(" The wind direction is good and will probably improve the waves.");
                 wavesAffect(idealWindDir);
             } else if (windDir.equals(value(arr, dirQuality, "ok")) || windDir.equals(value2(arr, dirQuality, "ok"))) {
-                display.add(" The wind direction is ok and will not affect the waves");
+                display.add(" The wind direction is ok and will not affect the waves.");
                 wavesAffect(idealWindDir);
             } else if (windDir.equals(value(arr, dirQuality, "bad")) || windDir.equals(value2(arr, dirQuality, "bad"))) {
-                display.add(" The wind direction is bad and will probably worsen the quality of the waves");
+                display.add(" The wind direction is bad and will probably worsen the quality of the waves.");
             } else {
-                display.add(" The wind direction is very bad and will significantly worsen the quality of the waves");
+                display.add(" The wind direction is very bad and will significantly worsen the quality of the waves.");
             }
         } else {
             wavesAffect(idealWindDir);
@@ -233,15 +232,15 @@ public class User {
 
     public void heightAffect(double[] values) {
         if (waveH <= value(values, waveQuality, "too small")) {
-            display.add("The waves are too small for the selected surf ability");
+            display.add("The waves are too small for the selected surf ability.");
         } else if (waveH <= value(values, waveQuality, "small but ok")) {
-            display.add("The wave height is a bit small for the selected surf ability, but OK");
+            display.add("The wave height is a bit small for the selected surf ability, but OK.");
         } else if (waveH <= value(values, waveQuality, "great")) {
-            display.add("The wave height is great for the selected surf ability");
+            display.add("The wave height is great for the selected surf ability.");
         } else if (waveH <= value(values, waveQuality, "big but ok")) {
-            display.add("The wave height is a bit big for the selected surf ability, but OK");
+            display.add("The wave height is a bit big for the selected surf ability, but OK.");
         } else {
-            display.add("The waves are too big for the selected surf ability");
+            display.add("The waves are too big for the selected surf ability.");
         }
     }
 
@@ -300,12 +299,10 @@ public class User {
 
     // Creates the displayable string for the GUI
     public String displayText() {
-        displayString = "In " + beach + ":";
+        displayString = "In " + beach + ": ";
         for (String s : display) {
             displayString = displayString.concat(s);
         }
-        displayString = displayString.concat(".");
         return displayString;
     }
 }
-
