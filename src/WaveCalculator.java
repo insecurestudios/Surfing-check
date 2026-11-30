@@ -10,6 +10,7 @@ import java.awt.event.*;
  */
 
 public class WaveCalculator extends JFrame {
+
     public final User newUser;
 
     private JComboBox<String> beachChosen;
@@ -23,6 +24,9 @@ public class WaveCalculator extends JFrame {
     private JFormattedTextField windSpeed;
 
     public WaveCalculator() {
+
+        setIconImage(new ImageIcon(getClass().getResource("/icon.png")).getImage());
+
         initComponents();
         newUser = new User();
 
