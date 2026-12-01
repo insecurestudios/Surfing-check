@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Everything here is self-explanatory so I will only have this comment.
+    Textview is text, spinners are dropdowns, buttons are buttons.
+    The scrollview makes it the default sizing layout,
+    linear layout makes everything vertical. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="This program will determine the quality of waves at a certain surf spot depending on the wind, wave height, period, and direction."
+            android:paddingBottom="12dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Beach:" />
+        <Spinner android:id="@+id/beachChosen" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Surf Ability:" />
+        <Spinner android:id="@+id/surfAbility" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wave Height:" />
+        <EditText android:id="@+id/waveHeight" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal" android:importantForAutofill="no" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wave Period:" />
+        <EditText android:id="@+id/wavePeriod" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal" android:importantForAutofill="no" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wind Speed:" />
+        <EditText android:id="@+id/windSpeed" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal" android:importantForAutofill="no" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wind Direction:" />
+        <Spinner android:id="@+id/windDirection" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wave Direction:" />
+        <Spinner android:id="@+id/waveDirection" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/calculate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Calculate" />
+
+        <TextView
+            android:id="@+id/display"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>
